@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Sistema de Doadores</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <div class="logo">🩸 HemoVida</div>
+      <nav class="nav-links">
+        <a href="{{ url_for('menu') }}">Início</a>
+        <a href="{{ url_for('cadastro') }}">Cadastrar</a>
+        <a href="{{ url_for('consulta') }}">Consultar</a>
+        <a href="{{ url_for('sair') }}" class="btn-sair">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo-principal">
+    <section class="boas-vindas">
+      <h2>Bem-vindo ao Sistema</h2>
+      <p>Gerencie os doadores de sangue de forma simples e rápida.</p>
+    </section>
+
+    <div class="cartoes-menu">
+
+      <div class="cartao-menu cartao-vermelho">
+        <div class="cartao-icone">➕</div>
+        <h3>Cadastrar Doador</h3>
+        <p>Registre um novo doador com seus dados pessoais e tipo sanguíneo.</p>
+        <a href="{{ url_for('cadastro') }}" class="btn-primario">Cadastrar</a>
+      </div>
+
+      <div class="cartao-menu cartao-escuro">
+        <div class="cartao-icone">🔍</div>
+        <h3>Consultar Doadores</h3>
+        <p>Visualize a lista de todos os doadores cadastrados no sistema.</p>
+        <a href="{{ url_for('consulta') }}" class="btn-secundario">Consultar</a>
+      </div>
+
+    </div>
+
+    <div class="painel-info">
+      <div class="info-item">
+        <span class="info-numero">{{ total }}</span>
+        <span class="info-texto">Doadores Cadastrados</span>
+      </div>
+      <div class="info-item">
+        <span class="info-numero">8</span>
+        <span class="info-texto">Tipos Sanguíneos</span>
+      </div>
+      <div class="info-item">
+        <span class="info-numero">💉</span>
+        <span class="info-texto">Salve Vidas</span>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

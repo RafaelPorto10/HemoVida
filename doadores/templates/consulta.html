@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta — Sistema de Doadores</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <div class="logo">🩸 HemoVida</div>
+      <nav class="nav-links">
+        <a href="{{ url_for('menu') }}">Início</a>
+        <a href="{{ url_for('cadastro') }}">Cadastrar</a>
+        <a href="{{ url_for('consulta') }}">Consultar</a>
+        <a href="{{ url_for('sair') }}" class="btn-sair">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo-principal">
+    <div class="pagina-titulo">
+      <h2>🔍 Consulta de Doadores</h2>
+      <p>Veja todos os doadores cadastrados no sistema.</p>
+    </div>
+
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}
+        <div class="alerta alerta-sucesso">✅ {{ msgs[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Filtros -->
+    <form method="GET" class="filtros">
+      <input type="text" name="busca" value="{{ busca }}" placeholder="Buscar por nome ou cidade...">
+      <select name="tipo">
+        <option value="">Todos os tipos</option>
+        {% for t in ['A+','A-','B+','B-','AB+','AB-','O+','O-'] %}
+          <option value="{{ t }}" {% if tipo == t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn-primario">Filtrar</button>
+      <a href="{{ url_for('consulta') }}" class="btn-cancelar">Limpar</a>
+    </form>
+
+    <!-- Tabela -->
+    {% if doadores %}
+    <div class="tabela-container">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Telefone</th>
+            <th>Cidade</th>
+            <th>Última Doação</th>
+            <th>Cadastro</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in doadores %}
+          <tr>
+            <td>{{ d.id }}</td>
+            <td><strong>{{ d.nome }}</strong></td>
+            <td><span class="badge-tipo">{{ d.tipo_sanguineo }}</span></td>
+            <td>{{ d.telefone }}</td>
+            <td>{{ d.cidade }}</td>
+            <td>{{ d.ultima_doacao }}</td>
+            <td>{{ d.data_cadastro }}</td>
+            <td>
+              <a href="{{ url_for('excluir', id=d.id) }}"
+                 class="btn-excluir"
+                 onclick="return confirm('Deseja remover este doador?')">
+                Excluir
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="total-registros">Total: <strong>{{ doadores|length }}</strong> doador(es) encontrado(s).</p>
+
+    {% else %}
+    <div class="sem-dados">
+      <div class="sem-dados-icone">🩸</div>
+      <h3>Nenhum doador encontrado</h3>
+      <p>Cadastre o primeiro doador clicando no botão abaixo.</p>
+      <a href="{{ url_for('cadastro') }}" class="btn-primario">Cadastrar Doador</a>
+    </div>
+    {% endif %}
+
+  </main>
+
+</body>
+</html>
